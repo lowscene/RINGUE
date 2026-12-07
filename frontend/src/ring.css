@@ -1,0 +1,96 @@
+/* ==========================================================================
+   RINGUE — menu lateral em formato de ringue de boxe
+   Barra fixa à esquerda, só com as iniciais (C, T, R, P). Ao passar o mouse
+   ou focar pelo teclado, ela se abre para a direita e mostra os nomes
+   completos. Topo, direita e base têm as 2 cordas do ringue.
+   Para ajustar: mexa nas variáveis logo abaixo.
+   ========================================================================== */
+:root{
+  --rail-w:92px;            /* largura da barra fechada */
+  --rail-open-w:270px;      /* largura da barra aberta */
+  --rope-t:7px;             /* espessura de cada corda */
+  --rope-gap:4px;           /* espaço entre as cordas */
+  --band:calc(var(--rope-t)*2 + var(--rope-gap)); /* espessura das 2 cordas juntas */
+  --rope:#D9D9D9;           /* cor das cordas */
+  --side-bg:#202020;        /* cor fixa da barra lateral */
+  --cpl:10px;--cpr:8px;     /* respiro interno do conteúdo */
+  --glyph-w:14px;           /* largura aproximada da inicial, para centralizar */
+}
+
+.app{padding-left:var(--rail-w)}
+
+.ring-side{
+  position:fixed;left:0;top:0;bottom:0;z-index:5;width:var(--rail-w);
+  background:var(--side-bg);
+  transition:width .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s;
+  overflow:visible;
+}
+.ring-side:has(:focus-visible){width:var(--rail-open-w);box-shadow:16px 0 44px rgba(0,0,0,.55)}
+@media(hover:hover){.ring-side:hover{width:var(--rail-open-w);box-shadow:16px 0 44px rgba(0,0,0,.55)}}
+
+/* ---------- Cordas (2 por lado, trançadas) ---------- */
+.ring-frame{position:absolute;inset:0;pointer-events:none}
+.rope-set{position:absolute;display:flex;justify-content:space-between}
+.rope-set.top,.rope-set.bottom{left:0;right:0;height:var(--band);flex-direction:column}
+.rope-set.top{top:0}.rope-set.bottom{bottom:0}
+.rope-set.right{top:0;bottom:0;right:0;width:var(--band);flex-direction:row-reverse}
+.rope-set i{display:block;border-radius:99px;flex:none;background-color:var(--rope)}
+/* corda horizontal: trançado em diagonal + brilho de cilindro */
+.rope-set.top i,.rope-set.bottom i{
+  height:var(--rope-t);
+  background-image:
+    repeating-linear-gradient(115deg,rgba(0,0,0,.30) 0 2px,transparent 2px 7px),
+    linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 46%,rgba(0,0,0,.42));
+  box-shadow:0 2px 3px rgba(0,0,0,.6);
+}
+/* corda vertical */
+.rope-set.right i{
+  width:var(--rope-t);
+  background-image:
+    repeating-linear-gradient(25deg,rgba(0,0,0,.30) 0 2px,transparent 2px 7px),
+    linear-gradient(90deg,rgba(255,255,255,.55),rgba(255,255,255,0) 46%,rgba(0,0,0,.42));
+  box-shadow:2px 0 3px rgba(0,0,0,.6);
+}
+
+/* ---------- Conteúdo ---------- */
+.ring-content{
+  position:absolute;left:0;overflow:hidden;
+  top:calc(var(--band) + 10px);bottom:calc(var(--band) + 10px);
+  right:calc(var(--band) + 6px);
+  padding:0 var(--cpr) 0 var(--cpl);
+  display:flex;flex-direction:column;gap:6px;
+}
+.ring-side button:focus-visible{outline-offset:-3px}
+
+.ring-brand,.ring-item{
+  display:flex;align-items:center;gap:0;width:100%;height:50px;flex:none;white-space:nowrap;
+  padding:0 0 0 calc((var(--rail-w) - var(--band) - 6px - var(--cpl) - var(--cpr) - var(--glyph-w))/2);
+  border-radius:10px;color:var(--text);text-align:left;
+}
+.ring-brand{padding-left:calc(var(--cpl) + 4px)}
+.ring-brand{height:60px;margin-bottom:10px;border-bottom:1px solid rgba(255,255,255,.22);border-radius:10px 10px 0 0;
+  font-size:25px;font-weight:700;letter-spacing:1.5px;line-height:1}
+.ring-item{font-family:var(--font-display);font-size:19px;text-transform:uppercase;letter-spacing:.8px;font-weight:400;transition:background .15s}
+.ring-item:hover{background:rgba(255,255,255,.09)}
+.ring-item.active{background:var(--red);color:var(--on-red);box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.ring-item.active:hover{background:var(--red-hover)}
+
+/* barra fechada: nenhuma letra, só a cor preenchida do item da página atual;
+   o nome completo aparece só com a barra aberta */
+.ring-label,.ring-initial{opacity:0;transform:translateX(-8px);transition:opacity .15s,transform .25s}
+.ring-side:has(:focus-visible) .ring-label,
+.ring-side:has(:focus-visible) .ring-initial{opacity:1;transform:none;transition-delay:.08s}
+@media(hover:hover){.ring-side:hover .ring-label,.ring-side:hover .ring-initial{opacity:1;transform:none;transition-delay:.08s}}
+
+.toast{top:24px}
+
+@media(max-width:650px){
+  :root{--rail-w:72px;--rope-t:5px;--rope-gap:2px;--cpl:6px;--cpr:6px;--rail-open-w:min(270px,82vw);--glyph-w:13px}
+  .ring-item{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){.ring-side,.ring-label,.ring-initial{transition:none}}
+
+/* ---------- Paleta: texto PRETO sobre fundos vermelhos (#FF4242) ----------
+   O cinza claro sobre o vermelho não tem contraste suficiente; o preto tem. */
+.primary,.punch-finish,.day-number span,.alphabet button.selected{color:var(--on-red)!important}
+input,select,textarea{accent-color:var(--red)}

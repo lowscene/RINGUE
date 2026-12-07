@@ -5,6 +5,7 @@ import './style.css';
 import Punch from './Punch';
 import Corner from './Corner';
 import './typography.css';
+import './ring.css';
 
 // Antes fixo em "http://localhost:8000/api", o que só funcionava quando o
 // navegador estava na mesma máquina do Docker. Agora usa o mesmo host que foi
@@ -17,6 +18,7 @@ const services={
   "Higienização":["Limpeza de cisterna","Limpeza de caixa d'água","Limpeza de caixa de gordura","Desentupimento"]
 };
 const contractServices={"Higienização":["Caixa d'água","Cisterna","Caixa de gordura","Desentupimento"],"Dedetização":["Barata","Rato","Traça","Aranha","Pulga/carrapato","Cupim/broca"]};
+const menu=[['dashboard','Corner'],['clientes','Torcida'],['agenda','Rounds'],['punch','Punch']];
 const api=async(path,opt={})=>{const r=await fetch(API+path,opt);if(!r.ok)throw new Error(await r.text());return r.json()};
 const money=v=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(Number(v||0));
 const dateBR=d=>new Date(d+'T12:00').toLocaleDateString('pt-BR');
@@ -44,15 +46,19 @@ function App(){
  const deleteClient=async()=>{if(!confirm('Excluir este cliente e o histórico de serviços?'))return;await api('/clientes/'+selected.cliente.id,{method:'DELETE'});setSelected(null);load()};
  const go=p=>{setSelected(null);setModal(null);setPage(p)};
  return <div className="app">
-   <header className="topnav">
-     <button className="brand" onClick={()=>go('dashboard')}><span className="brand-main">RINGUE</span></button>
-     <nav>
-       <button className={page==='dashboard'?'active':''} onClick={()=>go('dashboard')}>Corner</button>
-       <button className={page==='clientes'?'active':''} onClick={()=>go('clientes')}>Torcida</button>
-       <button className={page==='agenda'?'active':''} onClick={()=>go('agenda')}>Rounds</button>
-       <button className={page==='punch'?'active':''} onClick={()=>go('punch')}>Punch</button>
-     </nav>
-   </header>
+   <aside className="ring-side">
+     <div className="ring-frame" aria-hidden="true">
+       <span className="rope-set top"><i/><i/></span>
+       <span className="rope-set right"><i/><i/></span>
+       <span className="rope-set bottom"><i/><i/></span>
+     </div>
+     <div className="ring-content">
+       <div className="ring-brand"><span className="ring-label">RINGUE</span></div>
+       <nav className="ring-nav" aria-label="Menu principal" style={{display:'contents'}}>
+         {menu.map(([id,label])=><button key={id} className={'ring-item'+(page===id?' active':'')} aria-current={page===id?'page':undefined} title={label} aria-label={label} onClick={()=>go(id)}><span className="ring-initial">{label[0]}</span><span className="ring-label">{label.slice(1)}</span></button>)}
+       </nav>
+     </div>
+   </aside>
    <main>
      {msg&&<div className="toast">{msg}<button onClick={()=>setMsg('')}>×</button></div>}
      {page==='dashboard'&&<Dashboard onOpenClient={id=>{setPage('clientes');open(id)}}/>}
@@ -98,7 +104,7 @@ function OperatorEditor({service,onSaved}){
  const save=async e=>{e.stopPropagation();if(!value.trim())return;setSaving(true);try{await api('/servicos/'+service.id,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({operador:value.trim()})});await onSaved()}finally{setSaving(false)}};
  return <div className="operator-editor" onClick={e=>e.stopPropagation()}><span>Operadores</span><input value={value} onChange={e=>setValue(e.target.value)} onKeyDown={e=>{if(e.key==='Enter')save(e)}} onBlur={save} disabled={saving} title="Edite caso algum funcionário falte"/></div>
 }
-function Stat({icon,label,value,money}){return <div className="stat-card card"><div className="stat-icon">{icon}</div><div><span>{label}</span><strong className={money?'money':''}>{value}</strong></div></div>}
+function Stat({icon,label,value,money}){return <div className="stat-card card">{icon&&<div className="stat-icon">{icon}</div>}<div><span>{label}</span><strong className={money?'money':''}>{value}</strong></div></div>}
 
 function ContractAlert({info,period=false}){
  const total=info?.total||0,itens=info?.itens||[];

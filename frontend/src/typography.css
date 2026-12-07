@@ -1,26 +1,24 @@
 :root{--font-display:'Oswald',Arial,sans-serif;--font-body:'Rubik',Arial,sans-serif}
-body{font-family:var(--font-body);font-size:14px;line-height:1.5}
-.brand-main{font-family:var(--font-body);font-size:29px;font-weight:700;font-style:normal;letter-spacing:1px;line-height:1.1}
-.topnav nav button{font-family:var(--font-display);font-size:16px;font-weight:400;font-style:normal;text-transform:uppercase;letter-spacing:.6px;line-height:1.3;padding:10px 14px}
+body{font-family:var(--font-body);font-size:15.5px;line-height:1.5}
 .pageheader{text-align:center;margin-bottom:28px}
-.pageheader h1{font-family:var(--font-display);font-size:38px;font-weight:500;font-style:normal;text-transform:uppercase;letter-spacing:.5px;line-height:1.2;margin:0}
-.pageheader p{font-family:var(--font-body);font-size:14px;font-weight:400;line-height:1.7;max-width:680px;margin:10px auto 0;color:var(--muted);text-wrap:pretty}
-.section-title h2,.contract-details h3,.punch-round-header h2{font-family:var(--font-display);font-size:24px;font-weight:500;font-style:normal;line-height:1.3;letter-spacing:.25px}
-.modalhead h3{font-family:var(--font-body);font-size:20px;font-weight:500;line-height:1.4;letter-spacing:0}
-.macro b{font-family:var(--font-display);font-size:19px;font-weight:500;font-style:normal;line-height:1.3;letter-spacing:.35px}
-.macro span{font-family:var(--font-body);font-size:12px;line-height:1.6}
+.pageheader h1{font-family:var(--font-display);font-size:42px;font-weight:500;font-style:normal;text-transform:uppercase;letter-spacing:.5px;line-height:1.2;margin:0}
+.pageheader p{font-family:var(--font-body);font-size:15.5px;font-weight:400;line-height:1.7;max-width:680px;margin:10px auto 0;color:var(--muted);text-wrap:pretty}
+.section-title h2,.contract-details h3,.punch-round-header h2{font-family:var(--font-display);font-size:26.5px;font-weight:500;font-style:normal;line-height:1.3;letter-spacing:.25px}
+.modalhead h3{font-family:var(--font-body);font-size:22px;font-weight:500;line-height:1.4;letter-spacing:0}
+.macro b{font-family:var(--font-display);font-size:21px;font-weight:500;font-style:normal;line-height:1.3;letter-spacing:.35px}
+.macro span{font-family:var(--font-body);font-size:13px;line-height:1.6}
 .cardhead b,.clientrow strong,.punch-client-link,.punch-table td>strong{font-weight:500}
-.profileinfo h2{font-family:var(--font-body);font-size:23px;font-weight:500;line-height:1.3;letter-spacing:-.2px}
-.detail-item strong{font-size:14px;font-weight:400;line-height:1.6}
-.field span{font-size:12px;font-weight:500;line-height:1.4}
-.field input,.field select,.field textarea{font-size:14px;line-height:1.5}
-.stat-card span,.punch-overview span{font-size:12px;font-weight:400;line-height:1.5}
-.stat-card strong,.stat-card strong.money,.punch-overview strong{font-family:var(--font-body);font-size:25px;font-weight:500;line-height:1.2;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
-.stat-card strong.money{font-size:22px}
+.profileinfo h2{font-family:var(--font-body);font-size:25.5px;font-weight:500;line-height:1.3;letter-spacing:-.2px}
+.detail-item strong{font-size:15.5px;font-weight:400;line-height:1.6}
+.field span{font-size:13px;font-weight:500;line-height:1.4}
+.field input,.field select,.field textarea{font-size:15.5px;line-height:1.5}
+.punch-overview span{font-size:13px;font-weight:400;line-height:1.5}
+.stat-card span{font-size:16.5px;font-weight:600;line-height:1.4;color:var(--text);letter-spacing:.2px}
+.stat-card strong,.stat-card strong.money,.punch-overview strong{font-family:var(--font-body);font-size:27.5px;font-weight:500;line-height:1.2;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+.stat-card strong.money{font-size:24px}
 .corner-period-tabs button,.corner-period-navigation strong{font-weight:500}
-.punch-table th{font-family:var(--font-body);font-size:11px;font-weight:500;letter-spacing:.3px}
-.punch-table td{font-size:12px;line-height:1.6}
-.punch-round-header p{font-size:12px;line-height:1.6}
+.punch-table th{font-family:var(--font-body);font-size:12px;font-weight:500;letter-spacing:.3px}
+.punch-table td{font-size:13px;line-height:1.6}
+.punch-round-header p{font-size:13px;line-height:1.6}
 .time,.detail-time,.punch-time,.punch-value{font-variant-numeric:tabular-nums}
-@media(max-width:950px){.topnav nav button{font-size:15px;padding:10px 12px}.brand-main{font-size:27px}}
-@media(max-width:650px){.pageheader{margin-bottom:24px}.pageheader h1{font-size:32px}.pageheader p{font-size:13px;padding:0 4px}.topnav nav button{font-size:15px;padding:10px 12px}.section-title h2,.contract-details h3,.punch-round-header h2{font-size:22px}.modalhead h3{font-size:18px}.profileinfo h2{font-size:21px}.stat-card strong,.punch-overview strong{font-size:23px}.stat-card strong.money{font-size:21px}}
+@media(max-width:650px){.pageheader{margin-bottom:24px}.pageheader h1{font-size:35px}.pageheader p{font-size:14.5px;padding:0 4px}.section-title h2,.contract-details h3,.punch-round-header h2{font-size:24px}.modalhead h3{font-size:20px}.profileinfo h2{font-size:23px}.stat-card strong,.punch-overview strong{font-size:25.5px}.stat-card strong.money{font-size:23px}}
